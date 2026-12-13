@@ -88,3 +88,17 @@ MAX_MIN=0        # 限时退出（分钟），0 = 不限时
 2. 十字键没有长按连发：按住不放只动一次（轴事件只在状态变化时上报，程序另做了 600 ms 去重，防止一按两跳）；
 3. 部分地方台有地区限制，连不上按 R1 跳过；
 4. 界面无中文输入、无滚动列表，只有当前台信息。
+
+## 鸣谢
+
+这个端口是站在别人肩膀上做出来的，能跑起来靠的是下面这些东西：
+
+- **[mpv](https://mpv.io/)** —— 音频播放。每次切台就是杀掉旧的 mpv、起一个新的。
+- **[FFmpeg](https://ffmpeg.org/) / [ffplay](https://ffmpeg.org/ffplay.html)** —— 画面输出。这台机器的 `/dev/fb0` 不驱动面板，只能靠 ffplay 走 SDL 全屏。
+- **[Python 3](https://www.python.org/)** —— 卡片是 python3 直接往 BMP 上写像素，按键是 python3 读 evdev，不依赖任何第三方库。
+- **[ALSA](https://www.alsa-project.org/) / amixer** —— 音量控制，走的是 sunxi 编解码器的 `lineout volume`。
+- **[EmuELEC](https://github.com/EmuELEC/EmuELEC)** —— 提供端口（ports）这套运行环境，没有它这些脚本没地方跑。
+- **Anbernic RG35XX SP / H700 社区** —— 按键码、`/dev/fb0`、音频设备这些坑，基本都是在社区里踩出来再传开的。
+
+电台的流地址来自各电台公开的直播源，版权归各电台所有；本项目只负责播放，不转播、不存储音频。
+
