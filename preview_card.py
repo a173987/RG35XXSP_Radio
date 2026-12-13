@@ -2,12 +2,11 @@
 
 out, idx, total, freq, name, app = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5], sys.argv[6]
 W, H = 640, 480
-BG = (0, 0, 0)             # pure black
-FG = (236, 236, 236)       # soft white for the station name
-ACC = (248, 180, 138)      # #8AB4F8 soft blue  (BGR order)
-DIM = (130, 110, 90)       # #5A6E82 muted slate (BGR order)
-BAROFF = (70, 52, 40)      # #283446 very dark blue for empty blocks
-HINT = (150, 128, 106)     # #6A8096 for the hint line
+BG = (0, 0, 0)
+FG = (236, 236, 236)
+ACC = (248, 180, 138)
+BAROFF = (70, 52, 40)
+HINT = (150, 128, 106)
 
 FONT = {
  '0': ["###","# #","# #","# #","###"], '1': [" # ","## "," # "," # ","###"],
@@ -16,19 +15,15 @@ FONT = {
  '6': ["###","#  ","###","# #","###"], '7': ["###","  #","  #","  #","  #"],
  '8': ["###","# #","###","# #","###"], '9': ["###","# #","###","  #","###"],
  'F': ["###","#  ","## ","#  ","#  "], 'M': ["# #","###","###","# #","# #"],
- 'L': ["#  ","#  ","#  ","#  ","###"], 'P': ["## ","# #","## ","#  ","#  "],
- 'R': ["## ","# #","## ","# #","# #"], 'E': ["###","#  ","## ","#  ","###"],
- 'V': ["# #","# #","# #","# #"," # "], 'X': ["# #","# #"," # ","# #","# #"],
- 'T': ["###"," # "," # "," # "," # "], 'N': ["# #","###","###","# #","# #"],
  '.': ["   ","   ","   ","   "," # "], '/': ["  #","  #"," # ","#  ","#  "],
  '-': ["   ","   ","###","   ","   "], ' ': ["   ","   ","   ","   ","   "],
 }
 
 buf = bytearray(bytes(BG) * (W * H))
 
-def put(px, py, color):
-    if 0 <= px < W and 0 <= py < H:
-        o = (py * W + px) * 3
+def put(x, y, color):
+    if 0 <= x < W and 0 <= y < H:
+        o = (y * W + x) * 3
         buf[o:o+3] = bytes(color)
 
 def text_w(s, scale):
@@ -74,48 +69,48 @@ if os.path.exists(ap) and os.path.exists(cp):
 IDS = {c: i for i, c in enumerate(chars)}
 CELL, COLS = 48, 12
 
-def draw_atlas(s, y, color):
+def _cw(ch, scale):
+    return int((CELL / 2.0 if ord(ch) < 128 else CELL) * scale)
+
+def draw_atlas(s, y, color, scale=1.0, x=None):
     if atlas is None:
         return False
     d, off, aw, ah, stride, bottomup = atlas
-    cw = len(s) * CELL
-    x0 = (W - cw) // 2
-    for k, ch in enumerate(s):
+    step = 2 if scale < 0.75 else 1
+    cx = x if x is not None else (W - sum(_cw(c, scale) for c in s)) // 2
+    for ch in s:
         i = IDS.get(ch)
-        if i is None:
-            continue
-        sx = (i % COLS) * CELL
-        sy = (i // COLS) * CELL
-        for dy in range(CELL):
-            ay = sy + dy
-            if bottomup:
-                row = (ah - 1 - ay) * stride
-            else:
-                row = ay * stride
-            if row < 0 or row + stride > len(d):
-                continue
-            for dx in range(CELL):
-                ax = sx + dx
-                o = off + row + ax * 3
-                b, g, r = d[o], d[o+1], d[o+2]
-                if b + g + r > 90:
-                    put(x0 + k*CELL + dx, y + dy, color)
+        if i is not None:
+            sx = (i % COLS) * CELL
+            sy = (i // COLS) * CELL
+            xs = 2 if ord(ch) < 128 else 1
+            for dy in range(0, CELL, step):
+                ay = sy + dy
+                row = (ah - 1 - ay) * stride if bottomup else ay * stride
+                if row < 0 or row + stride > len(d):
+                    continue
+                for dx in range(0, CELL, step * xs):
+                    o = off + row + (sx + dx) * 3
+                    b, g, r = d[o], d[o+1], d[o+2]
+                    if b + g + r > 90:
+                        put(cx + dx // (step * xs), y + dy // step, color)
+        cx += _cw(ch, scale)
     return True
 
 # ---- compose ----
 s2 = "%d/%d" % (idx + 1, total)
-draw_text(s2, (W - text_w(s2, 4)) // 2, 50, 4, ACC)
+draw_text(s2, (W - text_w(s2, 4)) // 2, 56, 4, ACC)
 
-shown = draw_atlas(name, 130, FG)
+shown = draw_atlas(name, 132, FG)
 if not shown:
-    draw_text(freq.upper(), (W - text_w(freq.upper(), 6)) // 2, 150, 6, FG)
+    draw_text(freq.upper(), (W - text_w(freq.upper(), 6)) // 2, 160, 6, FG)
 else:
     draw_text(freq.upper(), (W - text_w(freq.upper(), 6)) // 2, 250, 6, ACC)
 
 blk, gap = 6, 2
 n = min(total, 74)
 x0 = (W - (n * (blk + gap))) // 2
-y0 = 350
+y0 = 348
 for i in range(n):
     x = x0 + i * (blk + gap)
     col = ACC if i <= idx else BAROFF
@@ -123,8 +118,14 @@ for i in range(n):
         o = (y * W + x) * 3
         buf[o:o+blk*3] = bytes(col) * blk
 
-s3 = "L1 PREV   R1 NEXT"
-draw_text(s3, (W - text_w(s3, 2)) // 2, 430, 2, HINT)
+groups = ["L1 \u4e0a\u4e00\u4e2a", "R1 \u4e0b\u4e00\u4e2a", "SELECT \u6682\u505c", "START \u9000\u51fa"]
+MARGIN = 18
+ws = [sum(_cw(c, 0.5) for c in g) for g in groups]
+gap2 = (W - 2 * MARGIN - sum(ws)) / float(len(groups) - 1)
+gx = MARGIN
+for g, gw in zip(groups, ws):
+    draw_atlas(g, 432, HINT, 0.5, int(gx))
+    gx += gw + gap2
 
 pad = b'\x00' * ((4 - (W * 3) % 4) % 4)
 rows = bytearray()

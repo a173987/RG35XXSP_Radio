@@ -175,12 +175,11 @@ import sys, struct, os
 
 out, idx, total, freq, name, app = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5], sys.argv[6]
 W, H = 640, 480
-BG = (0, 0, 0)             # pure black
-FG = (236, 236, 236)       # soft white for the station name
-ACC = (248, 180, 138)      # #8AB4F8 soft blue  (BGR order)
-DIM = (130, 110, 90)       # #5A6E82 muted slate (BGR order)
-BAROFF = (70, 52, 40)      # #283446 very dark blue for empty blocks
-HINT = (150, 128, 106)     # #6A8096 for the hint line
+BG = (0, 0, 0)
+FG = (236, 236, 236)
+ACC = (248, 180, 138)
+BAROFF = (70, 52, 40)
+HINT = (150, 128, 106)
 
 FONT = {
  '0': ["###","# #","# #","# #","###"], '1': [" # ","## "," # "," # ","###"],
@@ -189,19 +188,15 @@ FONT = {
  '6': ["###","#  ","###","# #","###"], '7': ["###","  #","  #","  #","  #"],
  '8': ["###","# #","###","# #","###"], '9': ["###","# #","###","  #","###"],
  'F': ["###","#  ","## ","#  ","#  "], 'M': ["# #","###","###","# #","# #"],
- 'L': ["#  ","#  ","#  ","#  ","###"], 'P': ["## ","# #","## ","#  ","#  "],
- 'R': ["## ","# #","## ","# #","# #"], 'E': ["###","#  ","## ","#  ","###"],
- 'V': ["# #","# #","# #","# #"," # "], 'X': ["# #","# #"," # ","# #","# #"],
- 'T': ["###"," # "," # "," # "," # "], 'N': ["# #","###","###","# #","# #"],
  '.': ["   ","   ","   ","   "," # "], '/': ["  #","  #"," # ","#  ","#  "],
  '-': ["   ","   ","###","   ","   "], ' ': ["   ","   ","   ","   ","   "],
 }
 
 buf = bytearray(bytes(BG) * (W * H))
 
-def put(px, py, color):
-    if 0 <= px < W and 0 <= py < H:
-        o = (py * W + px) * 3
+def put(x, y, color):
+    if 0 <= x < W and 0 <= y < H:
+        o = (y * W + x) * 3
         buf[o:o+3] = bytes(color)
 
 def text_w(s, scale):
@@ -247,48 +242,48 @@ if os.path.exists(ap) and os.path.exists(cp):
 IDS = {c: i for i, c in enumerate(chars)}
 CELL, COLS = 48, 12
 
-def draw_atlas(s, y, color):
+def _cw(ch, scale):
+    return int((CELL / 2.0 if ord(ch) < 128 else CELL) * scale)
+
+def draw_atlas(s, y, color, scale=1.0, x=None):
     if atlas is None:
         return False
     d, off, aw, ah, stride, bottomup = atlas
-    cw = len(s) * CELL
-    x0 = (W - cw) // 2
-    for k, ch in enumerate(s):
+    step = 2 if scale < 0.75 else 1
+    cx = x if x is not None else (W - sum(_cw(c, scale) for c in s)) // 2
+    for ch in s:
         i = IDS.get(ch)
-        if i is None:
-            continue
-        sx = (i % COLS) * CELL
-        sy = (i // COLS) * CELL
-        for dy in range(CELL):
-            ay = sy + dy
-            if bottomup:
-                row = (ah - 1 - ay) * stride
-            else:
-                row = ay * stride
-            if row < 0 or row + stride > len(d):
-                continue
-            for dx in range(CELL):
-                ax = sx + dx
-                o = off + row + ax * 3
-                b, g, r = d[o], d[o+1], d[o+2]
-                if b + g + r > 90:
-                    put(x0 + k*CELL + dx, y + dy, color)
+        if i is not None:
+            sx = (i % COLS) * CELL
+            sy = (i // COLS) * CELL
+            xs = 2 if ord(ch) < 128 else 1
+            for dy in range(0, CELL, step):
+                ay = sy + dy
+                row = (ah - 1 - ay) * stride if bottomup else ay * stride
+                if row < 0 or row + stride > len(d):
+                    continue
+                for dx in range(0, CELL, step * xs):
+                    o = off + row + (sx + dx) * 3
+                    b, g, r = d[o], d[o+1], d[o+2]
+                    if b + g + r > 90:
+                        put(cx + dx // (step * xs), y + dy // step, color)
+        cx += _cw(ch, scale)
     return True
 
 # ---- compose ----
 s2 = "%d/%d" % (idx + 1, total)
-draw_text(s2, (W - text_w(s2, 4)) // 2, 50, 4, ACC)
+draw_text(s2, (W - text_w(s2, 4)) // 2, 56, 4, ACC)
 
-shown = draw_atlas(name, 130, FG)
+shown = draw_atlas(name, 132, FG)
 if not shown:
-    draw_text(freq.upper(), (W - text_w(freq.upper(), 6)) // 2, 150, 6, FG)
+    draw_text(freq.upper(), (W - text_w(freq.upper(), 6)) // 2, 160, 6, FG)
 else:
     draw_text(freq.upper(), (W - text_w(freq.upper(), 6)) // 2, 250, 6, ACC)
 
 blk, gap = 6, 2
 n = min(total, 74)
 x0 = (W - (n * (blk + gap))) // 2
-y0 = 350
+y0 = 348
 for i in range(n):
     x = x0 + i * (blk + gap)
     col = ACC if i <= idx else BAROFF
@@ -296,8 +291,14 @@ for i in range(n):
         o = (y * W + x) * 3
         buf[o:o+blk*3] = bytes(col) * blk
 
-s3 = "L1 PREV   R1 NEXT"
-draw_text(s3, (W - text_w(s3, 2)) // 2, 430, 2, HINT)
+groups = ["L1 \u4e0a\u4e00\u4e2a", "R1 \u4e0b\u4e00\u4e2a", "SELECT \u6682\u505c", "START \u9000\u51fa"]
+MARGIN = 18
+ws = [sum(_cw(c, 0.5) for c in g) for g in groups]
+gap2 = (W - 2 * MARGIN - sum(ws)) / float(len(groups) - 1)
+gx = MARGIN
+for g, gw in zip(groups, ws):
+    draw_atlas(g, 432, HINT, 0.5, int(gx))
+    gx += gw + gap2
 
 pad = b'\x00' * ((4 - (W * 3) % 4) % 4)
 rows = bytearray()
@@ -389,23 +390,58 @@ start_readers() {
     [ -r "$d" ] || continue
     ND=$((ND + 1))
     echo "  reader: $d"
-    (
-      exec 3< "$d" 2>/dev/null || exit 0
-      while :; do
-        line=$(dd bs=24 count=1 <&3 2>/dev/null | od -An -tu1 -v)
-        [ -z "$line" ] && break
-        arr=($line)
-        [ ${#arr[@]} -lt 24 ] && continue
-        t=$(( ${arr[16]} + 256 * ${arr[17]} ))
-        c=$(( ${arr[18]} + 256 * ${arr[19]} ))
-        v=$(( ${arr[20]} + 256 * ${arr[21]} + 65536 * ${arr[22]} + 16777216 * ${arr[23]} ))
-        if [ "$t" -eq 1 ] && [ "$v" -eq 1 ]; then
-          echo "$d $c" >> "$QUEUE"
-        fi
-      done
-    ) &
+    # exact 24 byte framing: dd could short-read and then every following
+    # event was misaligned, which produced phantom codes (a stray 311 once
+    # quit the app on its own)
+    python3 - "$d" "$QUEUE" <<'PYEOF' &
+import sys, os, struct
+
+dev, qpath = sys.argv[1], sys.argv[2]
+try:
+    fd = os.open(dev, os.O_RDONLY)
+except Exception:
+    sys.exit(0)
+q = os.open(qpath, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o666)
+buf = b''
+while True:
+    try:
+        chunk = os.read(fd, 24)
+    except Exception:
+        break
+    if not chunk:
+        break
+    buf += chunk
+    while len(buf) >= 24:
+        t, c, v = struct.unpack_from('<HHi', buf, 16)
+        buf = buf[24:]
+        if t == 1 and v == 1:
+            os.write(q, ('%s KEY %d 0\n' % (dev, c)).encode())
+        elif t == 3 and v != 0 and c in (16, 17):
+            os.write(q, ('%s ABS %d %d\n' % (dev, c, v)).encode())
+PYEOF
   done
   say "input readers: $ND devices"
+}
+
+handle_abs() {
+  local c="$1" v="$2"
+  echo "[$(date '+%H:%M:%S')] hat: axis=$c value=$v"
+  local now
+  now=$(cut -d' ' -f1 /proc/uptime 2>/dev/null | tr -d '.')
+  case "$now" in ''|*[!0-9]*) now=0 ;; esac
+  local tag="abs$c$v"
+  if [ "$tag" = "$LASTA" ] && [ "$LASTAT" -gt 0 ] && [ $((now - LASTAT)) -lt 60 ]; then
+    echo "  (repeat ignored)"
+    return
+  fi
+  LASTA="$tag"; LASTAT="$now"
+  case "$c:$v" in
+    16:-1) prev_station ;;
+    16:1)  next_station ;;
+    17:-1) vol_step "+" ;;
+    17:1)  vol_step "-" ;;
+  esac
+  render
 }
 
 handle_code() {
@@ -415,7 +451,7 @@ handle_code() {
   # one physical press arrives as several EV_KEY frames; debounce the
   # navigation keys so a single press moves exactly one station
   case "$c" in
-    308|309|310|311)
+    308|309|310)
       # centisecond clock: "1234.56" -> 123456, so we can tell a 50 ms repeat
       # from a real second press (date +%s was too coarse: 43.99 and 44.01
       # looked like different seconds and both went through)
@@ -433,7 +469,7 @@ handle_code() {
   case "$c" in
     308) prev_station ;;                       # L1
     309) next_station ;;                       # R1
-    311) stop_play; say "bye"; exit 0 ;;       # START
+    311) stop_play; say "bye"; exit 0 ;;       # START: quit at once
     310) if [ "$PLAYING" = 1 ]; then
            stop_play
            PLAYING=0
@@ -465,19 +501,20 @@ if [ "$1" = "--volkeys" ]; then
     if [ "$N" -gt "$LAST" ]; then
       NEW=$(sed -n "$((LAST + 1)),${N}p" "$QUEUE" 2>/dev/null)
       LAST=$N
-      while IFS=' ' read -r dev code; do
+      while IFS=' ' read -r dev kind a b; do
         [ -z "$dev" ] && continue
-        echo "[$(date '+%H:%M:%S')] $dev code=$code" >> "$APP/volkeys.log"
-        case "$code" in
-          115)
+        code="$a"
+        echo "[$(date '+%H:%M:%S')] $dev $kind $a $b" >> "$APP/volkeys.log"
+        case "$kind:$code" in
+          KEY:115)
             amixer -q sset "$VOLCTL" "10%+" 2>>"$APP/volkeys.log"
             echo "  vol+ -> $(amixer sget "$VOLCTL" 2>/dev/null | tail -1)" >> "$APP/volkeys.log"
             ;;
-          114)
+          KEY:114)
             amixer -q sset "$VOLCTL" "10%-" 2>>"$APP/volkeys.log"
             echo "  vol- -> $(amixer sget "$VOLCTL" 2>/dev/null | tail -1)" >> "$APP/volkeys.log"
             ;;
-          113)
+          KEY:113)
             amixer -q sset "$VOLCTL" toggle 2>>"$APP/volkeys.log"
             echo "  mute -> toggled" >> "$APP/volkeys.log"
             ;;
@@ -504,8 +541,8 @@ if [ "$1" = "--probe" ]; then
     if [ "$N" -gt "$LAST" ]; then
       NEW=$(sed -n "$((LAST + 1)),${N}p" "$QUEUE" 2>/dev/null)
       LAST=$N
-      while IFS=' ' read -r dev code; do
-        [ -n "$dev" ] && echo "[$(date '+%H:%M:%S')] $dev code=$code" >> "$APP/probe.log"
+      while IFS=' ' read -r dev kind a b; do
+        [ -n "$dev" ] && echo "[$(date '+%H:%M:%S')] $dev $kind $a $b" >> "$APP/probe.log"
       done <<< "$NEW"
     fi
     sleep 0.5
@@ -517,6 +554,8 @@ fi
 # ---------------- main ----------------
 detect_engine
 say "engine: $ENGINE"
+say "paths: SHDIR=$SHDIR APP=$APP"
+say "ui: atlas=$( [ -f "$APP/font_atlas.bmp" ] && echo yes || echo no ) chars=$( [ -f "$APP/font_chars.txt" ] && echo yes || echo no )"
 detect_volume
 if [ -n "$VOLCTL" ]; then
   case "${START_VOL:-0}" in
@@ -682,18 +721,20 @@ render
 
 while :; do
   if [ -s "$QUEUE" ]; then
-    # take the whole file: whoever renames it wins the events, so even if a
-    # stale copy of this script is still alive, no press is handled twice
-    if mv "$QUEUE" "$QUEUE.take" 2>/dev/null; then
-      : > "$QUEUE" 2>/dev/null
-      EVENTS=$(cat "$QUEUE.take" 2>/dev/null)
-      rm -f "$QUEUE.take" 2>/dev/null
-      if [ -n "$EVENTS" ]; then
-        echo "[batch] $(printf '%s' "$EVENTS" | tr '\n' '|')"
-        while IFS=' ' read -r dev code; do
-          [ -n "$dev" ] && handle_code "$dev" "$code"
-        done <<< "$EVENTS"
-      fi
+    # read then truncate in place: the python readers keep an open fd, so
+    # renaming the file away would leave them writing to a deleted inode and
+    # every key press after the first station change would be lost
+    EVENTS=$(cat "$QUEUE" 2>/dev/null)
+    : > "$QUEUE" 2>/dev/null
+    if [ -n "$EVENTS" ]; then
+      echo "[batch] $(printf '%s' "$EVENTS" | tr '\n' '|')"
+      while IFS=' ' read -r dev kind a b; do
+        [ -n "$dev" ] || continue
+        case "$kind" in
+          KEY) handle_code "$dev" "$a" ;;
+          ABS) handle_abs "$a" "$b" ;;
+        esac
+      done <<< "$EVENTS"
     fi
   fi
   sleep 0.4

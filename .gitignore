@@ -4,6 +4,10 @@ keys.queue
 radio.pid
 *.tmp
 
+# 调试产物（手动跑 radio_stream.py 时会生成）
+stream_err.txt
+stream_frame.png
+
 # 系统/编辑器垃圾
 Thumbs.db
 desktop.ini
