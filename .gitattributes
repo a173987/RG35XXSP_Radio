@@ -1,0 +1,16 @@
+# 所有文本统一用 LF 换行。
+# 原因：Radio.sh 在机器上跑，脚本里带 CRLF 会报 "/bin/bash^M: bad interpreter"；
+# font_chars.txt 按 '\n' 切分字模索引，带 CRLF 会让台名全部显示不出来。
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.txt  text eol=lf
+*.conf text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+
+*.bmp  binary
+*.png  binary
+*.gz   binary
+*.zip  binary

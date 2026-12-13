@@ -1,0 +1,77 @@
+# 国内电台列表   格式：名称|流地址|频率
+# 全部来自公开直播源（云听/央广/各地广电）。某个台失效时，改对应那一行即可。
+#
+CNR-1 中国之声|https://lhttp.qtfm.cn/live/15318317/64k.mp3|FM 87.6
+CNR-2 经济之声|http://ngcdn002.cnr.cn/live/jjzs/index.m3u8|FM 88.1
+CNR-3 音乐之声|https://ngcdn001.cnr.cn/live/yyzs/index.m3u8|FM 88.6
+CNR-10 老年之声|http://satellitepull.cnr.cn/live/wxlnzs/playlist.m3u8?wsSession=b560e2b8d5c24aef0be2a5c7-174709253203252&wsIPSercert=29f90b67755e3a4646651f7aa8eb5fd6|FM 89.1
+CNR-12 阅读之声|https://ngcdn002.cnr.cn/live/ylgb/index.m3u8|FM 89.6
+CNR-15 中国交通广播|https://ngcdn002.cnr.cn/live/gsgljtgb/index.m3u8|FM 90.1
+环球资讯|http://sk.cri.cn/905.m3u8|FM 90.6
+CRI劲曲调频 HIT FM|http://sk.cri.cn/887.m3u8|FM 91.1
+CRI英语资讯广播 China Plus Radio|http://sk.cri.cn/am846.m3u8|FM 91.6
+CRI世界华声|http://sk.cri.cn/hxfh.m3u8|FM 92.1
+BRTV北京新闻广播|https://brtv-radiolive.rbc.cn/alive/fm945.m3u8|FM 92.6
+BRTV北京交通广播|https://brtv-radiolive.rbc.cn/alive/fm1039.m3u8|FM 93.1
+BRTV北京文艺广播|https://brtv-radiolive.rbc.cn/alive/fm876.m3u8|FM 93.6
+BRTV北京音乐广播|https://brtv-radiolive.rbc.cn/alive/fm974.m3u8|FM 94.1
+BRTV京津冀之声|https://brtv-radiolive.rbc.cn/alive/fm1006.m3u8|FM 94.6
+上海新闻广播|http://lhttp.qingting.fm/live/270/64k.mp3|FM 95.1
+上海交通广播|http://lhttp.qingting.fm/live/266/64k.mp3|FM 95.6
+Shanghai FM 101 上海动感101|https://lhttp.qingting.fm/live/274/64k.mp3|FM 96.1
+上海经典音乐广播|http://lhttp.qingting.fm/live/267/64k.mp3|FM 96.6
+上海东广新闻资讯广播|http://lhttp.qingting.fm/live/275/64k.mp3|FM 97.1
+广东新闻广播|https://lhttp.qtfm.cn/live/1254/64k.mp3|FM 97.6
+广东音乐之声|https://lhttp.qtfm.cn/live/1260/64k.mp3|FM 98.1
+广东交通之声|https://lhttp.qtfm.cn/live/1262/64k.mp3|FM 98.6
+广东珠江经济台|https://lhttp.qtfm.cn/live/1259/64k.mp3|FM 99.1
+广东城市之声|https://lhttp.qtfm.cn/live/469/64k.mp3|FM 99.6
+深圳新闻广播|http://lhttp.qingting.fm/live/1270/64k.mp3|FM 100.1
+深圳交通广播|http://lhttp.qingting.fm/live/1272/64k.mp3|FM 100.6
+广州新闻资讯广播|http://lhttp.qingting.fm/live/4848/64k.mp3|FM 101.1
+浙江之声|http://ali-m-l.cztv.com/channels/lantian/fm88/128k.m3u8|FM 101.6
+浙江交通之声|http://ali-m-l.cztv.com/channels/lantian/fm93/128k.m3u8|FM 102.1
+浙江民生资讯广播|http://ali-m-l.cztv.com/channels/lantian/fm996/128k.m3u8|FM 102.6
+浙江旅游之声|http://ali-m-l.cztv.com/channels/lantian/fm1045/128k.m3u8|FM 103.1
+江苏新闻广播|http://lzlive.vojs.cn/5Fo8mMX/92/live.m3u8?|FM 103.6
+江苏交通广播网|http://lzlive.vojs.cn/4TaHTeL/92/live.m3u8?|FM 104.1
+江苏音乐广播|http://lzlive.vojs.cn/jAmO6Ng/92/live.m3u8?|FM 104.6
+南京新闻综合广播|http://hls.njgb.com/live_hls/1/playlist.m3u8|FM 105.1
+南京音乐广播|http://broadcast.tx.xmcdn.com/live/71_64_251127_000005_2ae0.aac|FM 105.6
+苏州新闻广播|http://lhttp.qingting.fm/live/2808/64k.mp3|FM 106.1
+经典105·山东经典音乐广播|http://138.113.20.15/audiolive302.iqilu.com/sdradioShenghuo/sdradio04/playlist.m3u8?wsSession=3dd4572605568bff6c02ddae-176425161594472&wsIPSercert=ba9c56005c9ee4bc643379c5d4b14768&wsiphost=local&wsBindIP=1|FM 106.6
+青岛FM105.8|http://video10.qtv.com.cn/zhibo875/manifest.m3u8|FM 107.1
+河南戏曲广播|https://stream.hndt.com/live/yule/playlist.m3u8|FM 87.6
+河南旅游广播|https://stream.hndt.com/live/sijiache/playlist.m3u8|FM 88.1
+郑州交通广播|https://lhttp.qtfm.cn/live/1211/64k.mp3|FM 88.6
+郑州音乐广播|https://lhttp.qtfm.cn/live/4921/64k.mp3|FM 89.1
+河北新闻广播|https://radio.pull.hebtv.com/live/hebxw.m3u8|FM 89.6
+河北音乐广播|https://radio.pull.hebtv.com/live/hebyy.m3u8|FM 90.1
+湖北经济广播|https://lhttp.qtfm.cn/live/1295/64k.mp3|FM 90.6
+湖北城市之声|https://lhttp.qtfm.cn/live/4671/64k.mp3|FM 91.1
+湖南综合广播|http://a.live.hnradio.com/xwpd/radio120k_xwpd.m3u8?auth_key=1588751187-0-0-f1675340b0cec8720747b81d8dfc9e99|FM 91.6
+四川新闻广播|https://lhttp.qtfm.cn/live/4906/64k.mp3|FM 92.1
+云南新闻广播|https://lhttp.qtfm.cn/live/1926/64k.mp3|FM 92.6
+云南音乐广播|https://lhttp.qtfm.cn/live/1929/64k.mp3|FM 93.1
+贵州交通广播|http://lhttp.qingting.fm/live/20057/64k.mp3|FM 93.6
+陕西农村广播|https://lhttp.qtfm.cn/live/1602/64k.mp3|FM 94.1
+甘肃交通广播|https://lhttp.qingting.fm/live/3939/64k.mp3|FM 94.6
+辽宁生活广播|https://lhttp.qtfm.cn/live/1102/64k.mp3?app|FM 95.1
+DLR-5 大连音乐广播|https://lhttp.qingting.fm/live/1084/64k.mp3|FM 95.6
+长春新闻综合广播|http://lhttp.qingting.fm/live/5013/64k.mp3|FM 96.1
+黑龙江新闻广播|https://lhttp.qtfm.cn/live/4974/64k.mp3|FM 96.6
+哈尔滨综合广播|https://stream.hrbtv.net/xwpl/playlist.m3u8|FM 97.1
+福建交通广播|https://lhttp.qtfm.cn/live/1733/64k.mp3|FM 97.6
+福建经济广播|https://lhttp.qtfm.cn/live/1732/64k.mp3|FM 98.1
+厦门闽南之声|http://lhttp.qingting.fm/live/1740/64k.mp3|FM 98.6
+福州新闻广播|http://lhttp.qingting.fm/live/5025/64k.mp3|FM 99.1
+江西综合新闻广播|https://lhttp.qtfm.cn/live/1809/64k.mp3|FM 99.6
+山西综合广播|https://lhttp.qtfm.cn/live/20491/64k.mp3?app|FM 100.1
+广西文艺广播|https://stream.bbrtv.com:10443/hls/rCjJ4Y1MR/rCjJ4Y1MR_live.m3u8|FM 100.6
+南宁综合广播|https://lhttp.qtfm.cn/live/20358/64k.mp3|FM 101.1
+海南音乐广播|http://lhttp.qingting.fm/live/4878/64k.mp3|FM 101.6
+海南交通广播|https://lhttp.qingting.fm/live/4911/64k.mp3|FM 102.1
+重庆交通广播|http://ls.qingting.fm/live/1500.m3u8|FM 102.6
+重庆音乐广播|http://ls.qingting.fm/live/647.m3u8|FM 103.1
+无锡交通广播|http://lhttp.qingting.fm/live/2780/64k.mp3|FM 103.6
+常州新闻综合广播|https://lhttp.qtfm.cn/live/2798/64k.mp3|FM 104.1

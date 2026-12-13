@@ -1,0 +1,13 @@
+# 运行时产物（程序在机器上跑的时候自己生成的，不用传）
+*.log
+keys.queue
+radio.pid
+*.tmp
+
+# 系统/编辑器垃圾
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/
+*.pyc
+*~
