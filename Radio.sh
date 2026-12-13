@@ -1,5 +1,5 @@
 #!/bin/bash
-# Radio v8 - internet radio player for H700 handhelds (EmuELEC / Anbernic ports)
+# Radio v1.1 - internet radio player for H700 handhelds (EmuELEC / Anbernic ports)
 # ASCII only.
 #
 # This file was rewritten after an editing accident spliced a function into
@@ -7,6 +7,7 @@
 
 SHDIR="$(cd "$(dirname "$0")" && pwd)"
 APP="$SHDIR/radio"
+VERSION="1.1"
 LOG="$APP/radio.log"
 CONF="$APP/radio.conf"
 STATIONS="$APP/stations.txt"
@@ -553,6 +554,7 @@ fi
 
 # ---------------- main ----------------
 detect_engine
+say "version: v$VERSION"
 say "engine: $ENGINE"
 say "paths: SHDIR=$SHDIR APP=$APP"
 say "ui: atlas=$( [ -f "$APP/font_atlas.bmp" ] && echo yes || echo no ) chars=$( [ -f "$APP/font_chars.txt" ] && echo yes || echo no )"

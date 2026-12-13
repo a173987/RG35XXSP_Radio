@@ -68,6 +68,20 @@ MAX_MIN=0        # 限时退出（分钟），0 = 不限时
 - 输入：python3 常驻读 `/dev/input/event*`，按 24 字节精确分帧解 evdev；普通按键（KEY）和十字键（ABS_HAT）分别入队，导航键做百分秒级去抖；
 - 音量：`amixer` 调 `lineout volume`（sunxi 编解码器，不是常见的 Master/PCM）。
 
+## 版本号约定
+
+版本号只有一个出处：`Radio.sh` 里的 `VERSION="1.1"`。启动时会在 `radio\radio.log` 里打一行
+`version: v1.1`，提 Issue 时带上这行就行。
+
+发新版的顺序：
+
+1. 改 `Radio.sh` 的 `VERSION="1.x"`，顺手把第 2 行注释 `# Radio v1.x` 一起改；
+2. 提交、推送；
+3. 发 Release：**tag、标题、附件名用同一个号**——tag `v1.2`、标题 `RG35XX SP 掌上电台 v1.2`、
+   附件 `RG35XXSP_Radio-v1.2.zip`。
+
+版本号别写在别的地方。以前出现过脚本里写 v8、Release 写 v1.0 的情况，用户和我们自己都对不上。
+
 ## 已知限制
 
 1. 端口列表只扫顶层 `.sh`，不能再分文件夹；
